@@ -223,20 +223,43 @@ function human(o){
 function chair(p,col){bx(col,p,0,.46,0,.48,.07,.48,.6);bx(col,p,0,.76,-.25,.46,.5,.06,.6);m(CYL,0x2a2d34,p,0,.24,0,.03,.44,.03,.4,.6);m(CYL,0x2a2d34,p,0,.03,0,.28,.04,.28,.4,.6)}
 function typing(h,w,t,ofs){var a=h.userData.arms;a.forEach(function(q,i){q[0].rotation.x=lr(i?-.35:-.1,-.7,w)+Math.sin(t*14+i*2.4+ofs)*.05*w*M;q[1].rotation.x=lr(-.2,-.95,w)+Math.sin(t*17+i*1.7+ofs)*.07*w*M})}
 /* ---------- OFFICE ---------- */
+/* ---------- OFFICE (dark & beige) ---------- */
 var OF=new T.Group();S.add(OF);
-pln(18,14,0xb98a5a,OF,0,0,0,-PI/2,0,.55);pln(18,9,0xe9e6e1,OF,0,4.5,-3.4,0,0,.95);pln(14,9,0xe2ded8,OF,-7,4.5,0,0,PI/2,.95);pln(14,9,0xe2ded8,OF,7,4.5,0,0,-PI/2,.95);
-var rug=m(new T.CircleGeometry(2.3,48),0x8b3a3a,OF,0,.012,.9,1.3,.85,1,.95);rug.rotation.x=-PI/2;
+function rnd(z){return function(){z=(z*16807)%2147483647;return(z-1)/2147483646}}
+function skyTex(){var c=document.createElement('canvas');c.width=2048;c.height=512;var x=c.getContext('2d'),r=rnd(7),g=x.createLinearGradient(0,0,0,512);
+ g.addColorStop(0,'#070a14');g.addColorStop(.6,'#141c33');g.addColorStop(1,'#3a3350');x.fillStyle=g;x.fillRect(0,0,2048,512);
+ var cols=['#1a2136','#11172a','#0a0e1b'];
+ for(var L=0;L<3;L++){var px=-20;while(px<2048){var w=34+r()*80,h=90+L*60+r()*(140+L*40);x.fillStyle=cols[L];x.fillRect(px,512-h,w,h);
+  for(var yy=512-h+10;yy<500;yy+=11)for(var xx=px+6;xx<px+w-6;xx+=10)if(r()>.74){x.fillStyle=r()>.35?'rgba(255,214,150,.85)':'rgba(160,205,255,.7)';x.fillRect(xx,yy,4,5)}
+  px+=w+r()*8}}
+ var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t}
+var sky=new T.Mesh(new T.PlaneGeometry(36,9),new T.MeshBasicMaterial({map:skyTex(),toneMapped:false}));sky.position.set(0,3.6,-6);OF.add(sky);
+pln(18,10.4,0x2a211a,OF,0,0,1.8,-PI/2,0,.4,.05);
+pln(18,5,0x0f0c0a,OF,0,6.7,-3.38,0,0,.9);
+pln(6.8,9,0x14110f,OF,-7,4.5,0,0,PI/2,.9);
+pln(6.8,9,0x2b211a,OF,4.6,4.5,0,0,-PI/2,.8);
+for(var i=0;i<30;i++)bx(i%2?0x3a2c22:0x33261d,OF,4.55,2.1,-3.3+i*.23,.05,4.2,.1,.7);
+bx(0xb9a27a,OF,4.5,1.9,-1.2,.03,.9,.55,.6);
+for(var i=-5;i<=5;i++)bx(0x1a1510,OF,i*1.5,2.1,-3.35,.09,4.2,.12,.4,.6);
+bx(0x1a1510,OF,0,4.15,-3.35,16,.1,.14,.4,.6);bx(0x1a1510,OF,0,.05,-3.35,16,.1,.14,.4,.6);
+var gl=new T.Mesh(new T.PlaneGeometry(16,4.2),new T.MeshStandardMaterial({color:0x9fb4d8,transparent:true,opacity:.06,roughness:.05,metalness:.5,depthWrite:false}));gl.position.set(0,2.1,-3.37);OF.add(gl);
+bx(0xb3aa9b,OF,0,.012,.7,5.2,.024,3.8,.98);
 var scr1=codeTex(256,512,3);scr1.repeat.set(1,.5);
-bx(0xc9ced6,OF,0,.75,-.45,1.9,.04,.8,.4,.3);[-.85,.85].forEach(function(x){bx(0xa9afb9,OF,x,.37,-.45,.04,.75,.75,.4,.3)});
-bx(0x1a1c21,OF,0,1.1,-.7,.75,.46,.03,.4,.4);bx(0x1a1c21,OF,0,.86,-.7,.06,.2,.06,.4,.4);bx(0x1a1c21,OF,0,.78,-.7,.3,.015,.18,.4,.4);
+bx(0xcdbfa8,OF,0,.76,-.45,1.95,.06,.85,.5,.02);
+m(CYL,0x15110e,OF,-.62,.36,-.45,.36,.72,.36,.4,.1);m(CYL,0xcdbfa8,OF,-.62,.03,-.45,.38,.06,.38,.5,.02);
+bx(0x15110e,OF,.75,.36,-.45,.07,.72,.7,.4,.1);bx(0x15110e,OF,.45,.02,-.45,.8,.04,.7,.4,.1);
+bx(0x2a241e,OF,0,.7915,-.4,.62,.004,.38,.6);
+bx(0x1a1c21,OF,0,1.1,-.7,.75,.46,.03,.4,.4);bx(0x1a1c21,OF,0,.86,-.7,.06,.2,.06,.4,.4);bx(0x1a1c21,OF,0,.8,-.7,.3,.015,.18,.4,.4);
 var sc1=new T.Mesh(new T.PlaneGeometry(.7,.41),new T.MeshBasicMaterial({map:scr1}));sc1.position.set(0,1.1,-.683);OF.add(sc1);
-bx(0xeeeeee,OF,0,.775,-.28,.4,.015,.13,.5);
-pln(2.2,1.5,0xbfe4ff,OF,-2.6,2.5,-3.38,0,0,1);[[0,3.28,2.4,.1],[0,1.72,2.4,.1],[-1.15,2.5,.1,1.6],[1.15,2.5,.1,1.6],[0,2.5,.06,1.5],[0,2.5,2.2,.06]].forEach(function(q){bx(0xffffff,OF,-2.6+q[0],q[1],-3.35,q[2],q[3],.08,.6)});
-bx(0x8b6b4a,OF,3,1.3,-3.15,1.7,2.6,.4,.7);[.55,1.15,1.75].forEach(function(y){for(var j=0;j<6;j++)bx([0xff4d4a,0x2a2d34,0xf1f1f1][j%3],OF,2.5+j*.2,y+.2,-2.97,.12,.35,.25,.6)});
-bx(0xffffff,OF,.7,2.6,-3.36,.9,1.2,.03,.5);bx(0xff4d4a,OF,.7,2.6,-3.34,.6,.8,.02,.5);
-m(CYL,0xa8442c,OF,-3.8,.25,-2.4,.3,.5,.3,.7);[0,1,2].forEach(function(i){m(SPH,0x3f8f4a,OF,-3.8+(i-1)*.22,.8+(i%2)*.2,-2.4,.28,.38,.28,.8)});
-m(CYL,0x222222,OF,.95,.8,-.75,.07,.04,.07,.4,.5);m(CYL,0x222222,OF,.95,.95,-.75,.012,.3,.012,.4,.5);m(SPH,0xffd27a,OF,.95,1.12,-.7,.1,.06,.1,.4);
-var ptO=new T.PointLight(0xaed6ff,.8,5);ptO.position.set(0,1.2,-.2);OF.add(ptO);
+bx(0xe3d9c8,OF,0,.797,-.28,.4,.015,.13,.5);
+bx(0xcdbfa8,OF,2.0,.32,-.9,1.5,.64,.55,.5,.02);bx(0x1a1511,OF,2.0,.66,-.9,1.55,.04,.58,.4,.1);
+m(SPH,0x14110f,OF,2.3,.84,-.9,.14,.14,.14,.25,.6);bx(0xb08d57,OF,2.3,.69,-.9,.06,.03,.06,.3,.8);
+m(CYL,0xb08d57,OF,-.82,.795,-.55,.07,.02,.07,.3,.8);m(CYL,0xb08d57,OF,-.82,1.0,-.55,.008,.4,.008,.3,.8);
+var la=m(CYL,0xb08d57,OF,-.72,1.19,-.55,.008,.26,.008,.3,.8);la.rotation.z=-1.0;
+m(SPH,0xf7f2e8,OF,-.6,1.26,-.55,.07,.05,.07,.6);
+var ptL=new T.PointLight(0xffd9a0,1.1,4.5);ptL.position.set(-.6,1.2,-.5);OF.add(ptL);
+var ptT=new T.PointLight(0xffe2b8,.9,8);ptT.position.set(0,3,.5);OF.add(ptT);
+var ptO=new T.PointLight(0x9fb8ff,.5,5);ptO.position.set(0,1.2,-.2);OF.add(ptO);
 var dad=human({skin:0xb9825c,hair:0x16120f,style:'short',top:0x1f3a5f,bottom:0x3d3f45,short:1,polo:1,glasses:1,seated:1,iris:0x2a1b12});
 chair(dad,0x2a2d34);dad.position.set(0,0,.4);dad.rotation.y=PI;OF.add(dad);
 var kid=human({skin:0xb9825c,hair:0x16120f,style:'pig',top:0xd32f2f,bottom:0xf2e3d0,dress:1,child:1,f:1,shoe:0xffffff,iris:0x2a1b12});
@@ -297,9 +320,9 @@ function frame(t){t*=.001;var dt=Math.min(t-t0,.05);t0=t;
  cut.style.opacity=Math.max(0,1-Math.abs(p-.2)/.02);
  var fade=Math.min(1,Math.max(0,1-(scrollY-H)/(innerHeight*.7)));cv.style.opacity=fade;
  var off=p<.2;OF.visible=off;CL.visible=!off;ptO.visible=off;ptC.visible=!off;
- hemi.color.set(off?0xfff1dc:0xbfd8ff);hemi.groundColor.set(off?0x6b5a4a:0x20242c);hemi.intensity=off?.75:.5;
- dl.intensity=off?.9:.55;dl.position.set((off?0:40)+3,7,4);dl.target.position.set(off?0:40,0,0);
- /* office */
+hemi.color.set(off?0xf2dcc0:0xbfd8ff);hemi.groundColor.set(off?0x2a211a:0x20242c);hemi.intensity=.5;
+dl.intensity=.55;dl.color.set(off?0xffe0b5:0xffffff);
+/* office */
  var s1=sm((p-.1)/.08),s2=sm((p-.12)/.08);
  typing(dad,1,t,0);dad.userData.hd.rotation.x=Math.sin(t*2)*.04*M+.1;
  dad.scale.setScalar(Math.max(.001,1-s1));dad.visible=s1<.99;dad.position.y=s1*.5;
